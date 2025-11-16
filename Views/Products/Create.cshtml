@@ -1,0 +1,77 @@
+﻿@model _24dh113630_LTW.Models.Product
+
+@{
+    ViewBag.Title = "Thêm mới sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3 class="font-weight-light my-2">Thêm Sản Phẩm Mới</h3>
+                </div>
+
+                <div class="card-body p-4">
+                    @using (Html.BeginForm("Create", "Products", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-horizontal">
+                            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold">Danh mục sản phẩm:</label>
+                                @Html.DropDownList("CategoryID", null, htmlAttributes: new { @class = "form-control form-control-lg" })
+                                @Html.ValidationMessageFor(model => model.CategoryID, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold">Tên sản phẩm:</label>
+                                @Html.EditorFor(model => model.ProductName, new { htmlAttributes = new { @class = "form-control", placeholder = "Ví dụ: Áo thun nam..." } })
+                                @Html.ValidationMessageFor(model => model.ProductName, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="font-weight-bold">Giá bán (VNĐ):</label>
+                                    @Html.EditorFor(model => model.ProductPrice, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.ProductPrice, "", new { @class = "text-danger" })
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="font-weight-bold">Số lượng tồn kho:</label>
+                                    @Html.EditorFor(model => model.Quantity, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold">Ảnh đại diện:</label>
+                                <div class="custom-file">
+                                    <input type="file" name="ProductImageFile" id="ProductImageFile" class="form-control" />
+                                </div>
+                                @Html.ValidationMessageFor(model => model.ProductImage, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label class="font-weight-bold">Mô tả chi tiết:</label>
+                                @Html.TextAreaFor(model => model.ProductDecription, new { @class = "form-control", rows = "5" })
+                                @Html.ValidationMessageFor(model => model.ProductDecription, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="form-group d-flex justify-content-between">
+                                <a href="@Url.Action("Index")" class="btn btn-secondary px-4">
+                                    < Quay lại
+                                </a>
+                                <button type="submit" class="btn btn-primary px-5 font-weight-bold">
+                                    LƯU SẢN PHẨM
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

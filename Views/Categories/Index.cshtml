@@ -1,0 +1,42 @@
+﻿@model IEnumerable<_24dh113630_LTW.Models.Category>
+
+@{
+    ViewBag.Title = "Quản lý Danh mục";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between bg-dark">
+            <h5 class="m-0 font-weight-bold text-white text-uppercase">Danh sách Danh mục</h5>
+            <a href="@Url.Action("Create")" class="btn btn-success btn-sm font-weight-bold">
+                + Thêm Danh mục
+            </a>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-striped">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Tên Danh mục</th>
+                        <th style="width: 250px;" class="text-center">Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td style="vertical-align: middle; font-size: 1.1rem;">
+                                @Html.DisplayFor(modelItem => item.CategoryName)
+                            </td>
+                            <td class="text-center">
+                                <a href="@Url.Action("Edit", new { id = item.CategoryID })" class="btn btn-warning btn-sm">Sửa</a>
+                                <a href="@Url.Action("Details", new { id = item.CategoryID })" class="btn btn-info btn-sm">Xem</a>
+                                <a href="@Url.Action("Delete", new { id = item.CategoryID })" class="btn btn-danger btn-sm">Xóa</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,11 @@
+﻿@model IEnumerable<_24dh113630_LTW.Models.Category>
+
+@foreach (var item in Model)
+{
+    <li class="nav-item">
+        <a href="@Url.Action("Category", "Product", new { categoryId = item.CategoryID })" class="nav-link">
+            @item.CategoryName
+        </a>
+    </li>
+}
+

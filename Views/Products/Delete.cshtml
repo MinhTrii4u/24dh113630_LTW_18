@@ -1,0 +1,40 @@
+﻿@model _24dh113630_LTW.Models.Product
+
+@{
+    ViewBag.Title = "Xóa sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white text-center">
+                <h4 class="m-0 font-weight-bold">XÁC NHẬN XÓA</h4>
+            </div>
+            <div class="card-body text-center">
+                <p class="text-danger font-weight-bold" style="font-size: 1.1rem;">
+                    Bạn có chắc chắn muốn xóa sản phẩm này không?
+                    <br />Hành động này không thể hoàn tác!
+                </p>
+
+                <div class="alert alert-secondary d-inline-block p-3 mt-2" style="text-align: left; width: 100%;">
+                    <div class="text-center mb-3">
+                        <img src="~/Images/@Model.ProductImage" style="height: 120px; border-radius: 5px;" />
+                    </div>
+                    <p><strong>Tên SP:</strong> @Model.ProductName</p>
+                    <p><strong>Giá:</strong> @String.Format("{0:N0} đ", Model.ProductPrice)</p>
+                    <p><strong>Tồn kho:</strong> @Model.Quantity</p>
+                </div>
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="mt-4">
+                        <a href="@Url.Action("Index")" class="btn btn-secondary px-4">Hủy bỏ</a>
+                        <input type="submit" value="Xác nhận XÓA" class="btn btn-danger px-4 font-weight-bold" />
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+﻿@model IEnumerable<_24dh113630_LTW.Models.Product>
+
+@{
+    ViewBag.Title = "Quản lý Hàng hóa";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <div class="card shadow mb-4">
+        <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between bg-primary">
+            <h5 class="m-0 font-weight-bold text-white text-uppercase">Danh sách Hàng hóa</h5>
+            <a href="@Url.Action("Create")" class="btn btn-light text-primary font-weight-bold btn-sm">
+                + Thêm mới
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover" id="dataTable" width="100%" cellspacing="0">
+                    <thead class="thead-light">
+                        <tr class="text-center">
+                            <th>Ảnh</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Danh mục</th>
+                            <th>Giá bán</th>
+                            <th>Tồn kho</th>
+                            <th style="width: 200px;">Chức năng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center">
+                                    <img src="~/Images/@item.ProductImage" class="rounded border" style="width: 60px; height: 60px; object-fit: cover;" />
+                                </td>
+                                <td style="vertical-align: middle; font-weight: 600;">
+                                    @Html.DisplayFor(modelItem => item.ProductName)
+                                </td>
+                                <td style="vertical-align: middle;">
+                                    @Html.DisplayFor(modelItem => item.Category.CategoryName)
+                                </td>
+                                <td style="vertical-align: middle; color: red; font-weight: bold; text-align: right;">
+                                    @String.Format("{0:N0} đ", item.ProductPrice)
+                                </td>
+                                <td style="vertical-align: middle; text-align: center;">
+                                    @if (item.Quantity > 0)
+                                    {
+                                        <span class="badge bg-success">@item.Quantity</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Hết hàng</span>
+                                    }
+                                </td>
+                                <td style="vertical-align: middle; text-align: center;">
+                                    <a href="@Url.Action("Edit", new { id = item.ProductID })" class="btn btn-warning btn-sm">Sửa</a>
+                                    <a href="@Url.Action("Details", new { id = item.ProductID })" class="btn btn-info btn-sm">Xem</a>
+                                    <a href="@Url.Action("Delete", new { id = item.ProductID })" class="btn btn-danger btn-sm">Xóa</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

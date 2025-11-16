@@ -1,0 +1,106 @@
+﻿@model PagedList.IPagedList<_24dh113630_LTW.Models.Product>
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "Trang chủ - Cửa hàng của tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .pagination {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        padding: 0;
+    }
+
+        .pagination li {
+            margin: 0 5px;
+        }
+
+            .pagination li a {
+                padding: 8px 16px;
+                border: 1px solid #ddd;
+                color: #333;
+                text-decoration: none;
+                border-radius: 4px;
+            }
+
+            .pagination li.active a {
+                background-color: #007bff;
+                color: white;
+                border-color: #007bff;
+            }
+
+            .pagination li a:hover {
+                background-color: #ddd;
+            }
+</style>
+
+<div class="jumbotron text-center" style="background-color: #f8f9fa; padding: 2rem 1rem; margin-bottom: 2rem;">
+    <h1 class="display-4">Chào mừng đến với My Store!</h1>
+
+    <div class="row justify-content-center mt-3">
+        <div class="col-md-6">
+            @using (Html.BeginForm("Index", "Home", FormMethod.Get))
+            {
+                <div class="input-group">
+                    <input type="text" name="searchString" class="form-control" placeholder="Nhập tên sản phẩm cần tìm..." value="@Request["searchString"]" />
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    @if (Model.Count == 0)
+    {
+        <div class="col-12 text-center text-danger">
+            <h3>Không tìm thấy sản phẩm nào phù hợp!</h3>
+        </div>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            <div class="col-md-3 col-sm-6" style="margin-bottom: 30px;">
+                <div class="card h-100 shadow-sm" style="border: 1px solid #ddd; padding: 10px; border-radius: 8px;">
+
+                    <a href="@Url.Action("Details", "Home", new { id = item.ProductID })">
+                        <img src="~/Images/@item.ProductImage" class="card-img-top" style="width: 100%; height: 200px; object-fit: contain;" alt="@item.ProductName">
+                    </a>
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title" style="margin-top: 10px; font-size: 1.1rem; height: 40px; overflow: hidden;">
+                            <a href="@Url.Action("Details", "Home", new { id = item.ProductID })" style="text-decoration: none; color: #333;">@item.ProductName</a>
+                        </h5>
+
+                        <p class="card-text text-danger font-weight-bold" style="font-size: 1.2rem;">
+                            @String.Format("{0:N0} đ", item.ProductPrice)
+                        </p>
+
+                        <a href="@Url.Action("Details", "Home", new { id = item.ProductID })" class="btn btn-info btn-sm">Xem chi tiết</a>
+
+                        <a href="@Url.Action("ThemGioHang", "Cart", new { ms = item.ProductID, url = Request.Url.ToString() })" class="btn btn-primary btn-sm">
+                            Thêm giỏ hàng
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12 text-center">
+        <p>Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount</p>
+
+        <div class="d-flex justify-content-center mt-2">
+            @Html.PagedListPager(Model, page => Url.Action("Index",
+                new { page, searchString = Request.QueryString["searchString"] }))
+        </div>
+    </div>
+</div>

@@ -1,0 +1,20 @@
+﻿@{
+    ViewBag.Title = "Đặt hàng thành công";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container text-center" style="margin-top: 80px; margin-bottom: 80px;">
+    <div class="alert alert-success d-inline-block p-5 shadow-lg">
+        <h1 class="display-4 text-success font-weight-bold">
+            <i class="glyphicon glyphicon-ok-circle"></i> ĐẶT HÀNG THÀNH CÔNG!
+        </h1>
+        <p class="lead mt-3">Cảm ơn bạn đã mua hàng tại My Store.</p>
+        <p>Đơn hàng của bạn đang được xử lý và sẽ giao sớm nhất.</p>
+
+        <hr class="my-4">
+
+        <a href="@Url.Action("Index", "Home")" class="btn btn-primary btn-lg">
+            Tiếp tục mua sắm
+        </a>
+    </div>
+</div>
